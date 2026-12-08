@@ -89,7 +89,7 @@ layers:
   - Scroll
   - {t: CPI, s: down}
   - {t: CPI, s: up}
-  - ''
+  - {t: RMouse, h: toggle}
   - /
   - '4'
   - '5'
@@ -323,7 +323,7 @@ layers:
   - ↑
   - End
   - Menu
-  - ''
+  - {t: RMouse, h: toggle}
   - {t: ▽, type: trans}
   - ''
   - ''
@@ -344,3 +344,60 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {type: held}
+  RMouse:
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - {t: CPI, s: down}
+  - {t: CPI, s: up}
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - PgUp
+  - Home
+  - ↑
+  - End
+  - Vol+
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - {t: RMouse, h: toggle}
+  - PgDn
+  - ←
+  - ↓
+  - →
+  - Vol-
+  - {t: RMouse, h: toggle}
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - Click M
+  - Click L
+  - Click R
+  - Back
+  - Fwd
+  - Space
+  - ''
+  - ''
+  - ''
+  - Alt
+  - Enter
+  - ''
+  - ''
+  - Scroll
