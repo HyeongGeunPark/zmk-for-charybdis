@@ -1686,7 +1686,7 @@ text { font-family: "Malgun Gothic", "Noto Sans KR", "SFMono-Regular", Consolas,
 <g transform="translate(700, 196)" class="key keypos-47">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
 <rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
-<text x="0" y="-4" class="key tap">Space</text>
+<text x="0" y="-4" class="key tap">Scroll</text>
 </g>
 <g transform="translate(196, 252)" class="key keypos-48">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
@@ -1721,7 +1721,7 @@ text { font-family: "Malgun Gothic", "Noto Sans KR", "SFMono-Regular", Consolas,
 <g transform="translate(420, 308)" class="key keypos-55">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
 <rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
-<text x="0" y="-4" class="key tap">Scroll</text>
+<text x="0" y="-4" class="key tap">Space</text>
 </g>
 </g>
 </g>

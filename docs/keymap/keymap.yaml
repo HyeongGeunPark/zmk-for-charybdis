@@ -392,7 +392,7 @@ layers:
   - Click R
   - Back
   - Fwd
-  - Space
+  - Scroll
   - ''
   - ''
   - ''
@@ -400,4 +400,4 @@ layers:
   - Enter
   - ''
   - ''
-  - Scroll
+  - Space
