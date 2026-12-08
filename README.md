@@ -50,9 +50,9 @@ sets apart, so two of them can sit side by side.
 - **RMouse** is a toggled mouse mode for the right hand alone. `G` on the
   Pointer layer or `'` on the Extra layer turns it on, and the same key alone
   turns it off. The bottom row is middle, left, right, back and forward click
-  and Space; `U I O J K L` are Home, Up, End and the arrows, `Y H` Page
+  and, held, Scroll; `U I O J K L` are Home, Up, End and the arrows, `Y H` Page
   Up/Down, `P ;` volume, `7 8` the CPI steps. The right thumb has Alt, Enter
-  and, held, Scroll. Every other key, the left half included, does
+  and Space. Every other key, the left half included, does
   nothing while the mode is on.
 - Scroll and Snipe are fully transparent layers that only switch the
   trackball's input processors, so they are not drawn. Symbols also turns the

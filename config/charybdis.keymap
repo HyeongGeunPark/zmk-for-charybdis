@@ -150,7 +150,7 @@
          * of the pointer layer (left) or the ' position of the extra layer
          * (right); the same two positions leave it here with a single key.
          *
-         * The lower thumb key holds SCROLL, which sits below this layer, so
+         * The bottom right key holds SCROLL, which sits below this layer, so
          * the keys stay as they are while the trackball scrolls. Everything
          * else is &none, the left half included: this mode is for one hand,
          * so a stray key does nothing instead of typing.
@@ -161,9 +161,9 @@
 &none   &none   &none   &none   &none   &none          &none         &dpi (-1)  &dpi 1    &none      &none         &none
 &none   &none   &none   &none   &none   &none          &kp PAGE_UP   &kp HOME   &kp UP    &kp END    &kp C_VOL_UP  &none
 &none   &none   &none   &none   &none   &tog RMOUSE    &kp PAGE_DOWN &kp LEFT   &kp DOWN  &kp RIGHT  &kp C_VOL_DN  &tog RMOUSE
-&none   &none   &none   &none   &none   &none          &mkp MB3      &mkp MB1   &mkp MB2  &mkp MB4   &mkp MB5      &kp SPACE
+&none   &none   &none   &none   &none   &none          &mkp MB3      &mkp MB1   &mkp MB2  &mkp MB4   &mkp MB5      &mo SCROLL
                         &none   &none   &none          &kp LALT      &kp ENTER
-                                &none   &none          &mo SCROLL
+                                &none   &none          &kp SPACE
             >;
         };
 
