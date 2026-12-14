@@ -1,0 +1,19 @@
+# Copyright (c) 2026 HyeongGeun Park
+# SPDX-License-Identifier: MIT
+
+# Both parts build only where the input listener does: on a keyboard that is
+# not split, or on the central of one that is. A peripheral still sees the
+# behavior node, because the keymap is shared, but builds nothing for it.
+
+config ZMK_INPUT_PROCESSOR_SCALE_STEP
+    bool "Input processor that scales by a ratio chosen at runtime"
+    default y
+    depends on DT_HAS_ZMK_INPUT_PROCESSOR_SCALE_STEP_ENABLED
+    depends on ZMK_POINTING
+    depends on !ZMK_SPLIT || ZMK_SPLIT_ROLE_CENTRAL
+
+config ZMK_BEHAVIOR_SCALE_STEP
+    bool "Behavior that moves a scale-step input processor to another ratio"
+    default y
+    depends on DT_HAS_ZMK_BEHAVIOR_SCALE_STEP_ENABLED
+    depends on ZMK_INPUT_PROCESSOR_SCALE_STEP

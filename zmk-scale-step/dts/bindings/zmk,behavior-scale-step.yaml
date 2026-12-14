@@ -1,0 +1,19 @@
+# Copyright (c) 2026 HyeongGeun Park
+# SPDX-License-Identifier: MIT
+
+description: >
+  Moves a zmk,input-processor-scale-step to another of its ratios. The
+  parameter is how many steps to move: 1 is the next faster ratio, (-1) the
+  next slower. It stops at either end of the list instead of wrapping.
+
+compatible: "zmk,behavior-scale-step"
+
+include: one_param.yaml
+
+properties:
+  processor:
+    type: phandle
+    description: >
+      The processor to step. Optional so that a keymap shared across a split
+      can declare the behavior on every part, while only the part that runs
+      the input listener names a processor. Without one the key does nothing.

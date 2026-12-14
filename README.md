@@ -44,16 +44,17 @@ sets apart, so two of them can sit side by side.
   F-keys, Page Up/Down and volume. The Danger layer (Bluetooth profiles, output
   selection, bootloader) is reached from its top right key.
 - **Pointer** has the mouse buttons, the CPI step keys, Snipe and Scroll
-  (held, see below) and a numpad on the right half.
+  (held, see below) and a numpad on the right half. `E R`, right above the
+  CPI keys, make scrolling one step slower or faster.
 - **Extra** has Home, End, the arrow keys, Menu and Hanja; the modifiers stay
   active on it.
 - **RMouse** is a toggled mouse mode for the right hand alone. `G` on the
   Pointer layer or `'` on the Extra layer turns it on, and the same key alone
   turns it off. The bottom row is middle, left, right, back and forward click
   and, held, Scroll; `U I O J K L` are Home, Up, End and the arrows, `Y H` Page
-  Up/Down, `P ;` volume, `7 8` the CPI steps. The right thumb has Alt, Enter
-  and Space. Every other key, the left half included, does
-  nothing while the mode is on.
+  Up/Down, `P ;` volume, `7 8` the CPI steps, `9 0` the scroll speed steps.
+  The right thumb has Alt, Enter and Space. Every other key, the left half
+  included, does nothing while the mode is on.
 - Scroll and Snipe are fully transparent layers that only switch the
   trackball's input processors, so they are not drawn. Symbols also turns the
   trackball into a scroll wheel while it is held.

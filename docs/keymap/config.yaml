@@ -4,6 +4,8 @@ parse_config:
     "&kp RALT": {t: 한/영}
     "&dpi (-1)": {t: CPI, s: down}
     "&dpi 1": {t: CPI, s: up}
+    "&scrl (-1)": {t: Scroll, s: slower}
+    "&scrl 1": {t: Scroll, s: faster}
     "&mkp MB1": Click L
     "&mkp MB2": Click R
     "&mkp MB3": Click M

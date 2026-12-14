@@ -101,6 +101,12 @@
          * behavior tracks the index and does nothing, which the fork of the
          * module allows.
          *
+         * The dongle's copy of the index is the one that counts. As the
+         * central it picks the value and sends that, not the step, so the
+         * right half follows it; and the scroll scaler in
+         * charybdis_dongle.overlay reads it to keep scroll speed apart from
+         * the CPI.
+         *
          * attr 0 is PMW3610_ALT_ATTR_CPI, the first value of the driver's
          * enum pmw3610_alt_attribute. It has no dt-binding header to include.
          *
@@ -123,6 +129,23 @@
             #binding-cells = <1>;
             attr = <0>;
             values = <400 600 800 1200>;
+        };
+
+        /*
+         * Runtime scroll speed: &scrl 1 is one step faster, &scrl (-1) one
+         * slower. Declared for every target for the same reason as &dpi
+         * above. The ratios, and the processor this steps, are in
+         * charybdis_dongle.overlay, which is the only target that attaches
+         * one; the halves build no code for this node at all.
+         *
+         * It runs on the central only, so the 8 character limit on the node
+         * name does not apply here. The name stays short anyway, in case the
+         * locality ever changes.
+         */
+        scrl: scrl_stp {
+            compatible = "zmk,behavior-scale-step";
+            #binding-cells = <1>;
+            display-name = "Scroll Speed";
         };
     };
 };
