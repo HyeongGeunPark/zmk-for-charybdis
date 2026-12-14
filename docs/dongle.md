@@ -29,7 +29,7 @@ right half --/                                   central
 ### 1.1 DTS 분리
 
 - `charybdis_layout.dtsi`: 세 target 공통. 56-position matrix transform,
-  physical layout, CPI behavior. Physical layout에는 `kscan` property를 두지
+  physical layout, CPI behavior, scroll 배율 behavior. Physical layout에는 `kscan` property를 두지
   않고 각 target의 `chosen zmk,kscan`이 정하게 한다.
 - `charybdis.dtsi`: 두 half의 hardware(kscan row, encoder, LED). 동글은 이
   파일을 include하지 않고 `zmk,kscan-mock`을 쓴다.
@@ -179,8 +179,9 @@ Upstream을 따라갈 때는 그 위로 rebase한다. 2026-11-27 기준 upstream
   software mapping `(x, y) = (-raw_y, -raw_x)`와 같다.
 - Scroll, snipe, automouse는 driver 기능이 아니다. §1.2의 processor chain으로
   구성한다. 현재 scroll은 SYMBOLS와 SCROLL layer에서 수평만 반전하고
-  `zip_scroll_scaler 1 2`로 줄인다(smooth scrolling 기준, 하드웨어에서 맞춘
-  값). Snipe는 `zip_xy_scaler 1 2`다.
+  `scroll_scaler`로 줄인다. 기본 배율은 1/2이고(smooth scrolling 기준,
+  하드웨어에서 맞춘 값) 키로 바꿀 수 있다(§3.1). Snipe는
+  `zip_xy_scaler 1 2`다.
 - `CONFIG_PMW3610_ALT_INIT_POWER_UP_EXTRA_DELAY_MS`: nice!nano v2 + ext-power
   조합에서 cold boot 시 `Incorrect product id 0xFF`로 초기화가 실패한다.
   1000 → 300 → 100으로 줄였고 100은 cold boot에서 검증했다.
@@ -215,10 +216,83 @@ Upstream 그대로는 이 구성에서 동작하지 않는다.
   index는 갱신해 서로 어긋나지 않는다.
 - `param1`이 unsigned라 `-1`이 0xFFFFFFFF로 도착해 역방향이 동작하지 않았다.
   Signed로 계산한다.
+- 값은 central(동글)이 정한다(2026-12-14 hardware 확인: CPI 키가 양방향으로
+  동작한다. 어긋난 뒤 다시 맞는 것은 hardware에서 해 보지 않았다). 동글이
+  keymap의 step을 "고를 index"로 바꾼 뒤 자신과 두 half에 보낸다. Step을 그대로
+  보내던 때는 part마다 자기 index에 더했으므로, 혼자 재시작했거나 키 입력
+  하나를 놓친 part는 계속 어긋난 채로 남았다. 이제는 다음 CPI 키 입력에서
+  다시 맞는다. 세 board 모두 이 firmware여야 한다. 이전 firmware는 index를
+  step으로 읽는다.
+- `zmk_behavior_sensor_attr_cycle_value()`로 선택된 값을 읽을 수 있다. Scroll
+  배율이 CPI를 상쇄하는 데 쓴다(§3.1).
 
 단계는 400/600/800/1200이고 첫 값이 overlay의 `cpi`와 같아 현재 상태에서
 cycle이 시작한다. 저장하지 않으므로 부팅할 때마다 400에서 시작한다. Snipe는
-선택된 CPI에 비례해 따라간다.
+선택된 CPI에 비례해 따라간다. Scroll은 따라가지 않도록 상쇄한다(§3.1).
+
+### 3.1 Runtime scroll 배율 (2026-12-14 hardware 확인)
+
+`&scrl (-1)` / `&scrl 1`은 scroll 배율을 한 단계 느리게/빠르게 한다. POINTER
+layer에서는 CPI 키 바로 위(`E R`), RMOUSE layer에서는 CPI 키 옆(`9 0`)이다.
+
+ZMK의 `zip_scroll_scaler`는 배율을 listener entry의 parameter로 받으므로 build
+때 정해진다. 그래서 이 저장소의 `zmk-scale-step/`에 둘을 직접 만들었다.
+
+- `zmk,input-processor-scale-step`: 배율 목록(`scales`) 가운데 하나로
+  scaling하는 processor. Node는 `charybdis_dongle.overlay`의 `scroll_scaler`다.
+- `zmk,behavior-scale-step`: 그 processor의 단계를 옮기는 behavior(`&scrl`).
+
+정해 둔 것:
+
+- 단계는 1/4, 1/3, 1/2, 3/4, 1/1, 3/2, 2/1이고 1/2에서 시작한다. 양 끝에서
+  멈추며 돌지 않는다. CPI cycle과 다른 점이다. 끝에서 반대쪽 끝으로 넘어가면
+  속도가 갑자기 뒤집히고, 멈추면 한쪽으로 끝까지 눌러 알려진 상태로 돌아갈 수
+  있다.
+- 저장하지 않는다. CPI와 같이 부팅할 때마다 1/2에서 시작한다.
+- CPI를 상쇄한다. 센서는 CPI에 비례해 count를 내므로, 상쇄하지 않으면 CPI를
+  올릴 때 scroll도 같은 비율로 빨라진다(2026-12-14 hardware 확인). Processor가
+  배율에 `cpi-reference / 현재 CPI`를 더 곱해 이를 되돌린다. 기준은 400이다.
+  1/2을 맞춘 CPI이자 센서가 부팅할 때의 값이다. `scroll_scaler`에서
+  `cpi-behavior`와 `cpi-reference`를 빼면 상쇄하지 않는다.
+- 동글은 센서의 CPI를 읽지 못한다. 자신이 right에 마지막으로 고르게 한 값을
+  쓴다. 그래서 CPI가 400이 아닐 때 동글과 right 가운데 하나만 재시작하면 둘이
+  어긋난다. 재시작한 쪽만 400으로 돌아가기 때문이다. 그동안 scroll 속도는 두
+  CPI의 비율만큼 틀리고, 다음 CPI 키 입력에서 둘 다 다시 맞는다. Right가
+  연결된 것을 동글이 알고 CPI를 다시 보내면 없앨 수 있으나, 이 ZMK revision의
+  central에는 그 event가 없어 넣지 않았다.
+- Behavior의 locality는 기본값인 central이다. Listener와 processor가 동글에
+  있어 half로 보낼 것이 없다. 따라서 §4.2의 이름 길이 제한에 걸리지 않지만
+  node 이름은 8자(`scrl_stp`)로 두었다.
+- Keymap이 세 target 공통이라 `scrl_stp` node는 `charybdis_layout.dtsi`에 두고
+  `processor` phandle만 동글 overlay에서 붙인다. `&dpi`와 같은 방식이다. Half는
+  이 node에 대해 아무 코드도 build하지 않는다(Kconfig가 central로 제한한다).
+- 나눗셈에서 버려지는 값은 listener의 remainder에 누적한다
+  (`track-remainders`). 이 처리가 없으면 느린 scroll이 0으로 깎여 움직이지
+  않는다.
+- Device의 init priority는 `CONFIG_INPUT_INIT_PRIORITY`다. Init 함수는 없지만,
+  Zephyr는 devicetree에서 가리키는 device보다 먼저 초기화되는 device가 있으면
+  build를 실패시킨다. Processor가 CPI behavior를 가리키고 그 behavior가 이
+  priority에 있다.
+
+확인한 것(2026-12-14):
+
+- Hardware: 두 layer의 키로 scroll 속도가 단계별로 바뀌고, CPI를 바꿔도 scroll
+  속도가 그대로다. 세 board에 모두 올린 상태에서 사용하며 본 것이고 측정은
+  아니다.
+- PC: Processor와 CPI behavior의 소스를 가짜 header로 host에서 compile해, 같은
+  움직임이 네 CPI에서 같은 scroll 출력을 내는 것과, 한쪽만 재시작한 뒤 다음
+  CPI 키 입력에서 다시 맞는 것을 확인했다. 뒤의 것은 hardware에서 해 보지
+  않았다.
+
+정하지 않은 것: 배율의 범위와 기준 CPI. 이전 firmware에서 800 CPI로 쓰던 scroll
+속도는 지금의 1/1 단계다(이전에는 count에 1/2만 곱했고 800 CPI의 count는 400의
+두 배다). 따라서 부팅 직후의 1/2은 그 절반이고, 범위는 그 속도의 1/4배에서
+2배다. 기준을 800으로 옮기면 1/2이 이전 속도와 같아진다. 써 보고 정하기로
+했다.
+
+별도 저장소로 빼지 않은 이유: `zephyr/module.yml`이 있으면 ZMK의 build
+workflow가 config 저장소 자체를 module로 올린다(`ZMK_EXTRA_MODULES`). 저장소
+하나로 끝나고 `west.yml`에 pin을 하나 더 두지 않아도 된다.
 
 ## 4. 함정
 
@@ -330,6 +404,10 @@ host에 붙여 쓸 때만 해당)이다.
   workflow ref는 같은 SHA여야 한다. 하나만 올리지 않는다.
 - `README.md`와 `docs/**`만 바뀐 push는 build를 돌리지 않는다. 수동 build는
   `workflow_dispatch`로 한다.
+- 저장소 root의 `zephyr/module.yml` 때문에 workflow는 `config/`를 임시
+  directory로 복사해 west workspace를 만들고, 저장소는 module로만 올린다
+  (§3.1). 저장소 root에 west workspace를 직접 만들면 Zephyr의 `zephyr/`
+  directory와 겹치므로 그렇게 하지 않는다.
 - 처음 flash하거나 topology를 바꿀 때는 세 board 모두에 `settings_reset`을
   먼저 굽고 left, right, 동글 순으로 production image를 굽는다. 기존 bond가
   남아 있으면 동글이 두 half를 잡지 못하고, host 재페어링이 한 번 생긴다.

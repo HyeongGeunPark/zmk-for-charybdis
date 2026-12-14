@@ -75,8 +75,8 @@ layers:
   - ''
   - ''
   - ''
-  - ''
-  - ''
+  - {t: Scroll, s: slower}
+  - {t: Scroll, s: faster}
   - ''
   - ''
   - '7'
@@ -354,8 +354,8 @@ layers:
   - ''
   - {t: CPI, s: down}
   - {t: CPI, s: up}
-  - ''
-  - ''
+  - {t: Scroll, s: slower}
+  - {t: Scroll, s: faster}
   - ''
   - ''
   - ''

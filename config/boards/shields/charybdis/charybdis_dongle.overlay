@@ -49,6 +49,42 @@
     };
 
     /*
+     * Scroll speed, as multiplier and divisor pairs, slowest first. The
+     * &scrl keys in the keymap move along the list and stop at either end.
+     * It comes from zmk-scale-step/ in this repository; ZMK's own scaler
+     * takes its ratio from the listener entry and cannot change at runtime.
+     *
+     * initial-step picks 1/2, the fixed value this replaced. Smooth scrolling
+     * makes a step worth far less than a full tick, so it sits well below the
+     * 24 that suited plain ticks. Tuned on hardware: 8 was still too slow.
+     *
+     * Not persisted, like the CPI: every boot starts at initial-step.
+     *
+     * The sensor's CPI is taken back out, so scroll speed stays put when
+     * &dpi changes the pointer's: the ratios are what they are at
+     * cpi-reference, the CPI the 1/2 was tuned at and the one the sensor
+     * boots with. Without the two cpi properties a higher CPI scrolls
+     * faster in proportion.
+     *
+     * The dongle cannot read the sensor. It goes by the CPI it last told
+     * the right half to select, and the two differ when one of them has
+     * restarted alone with the CPI off its boot value: the restarted one is
+     * back at 400, the other is not. Scrolling is then off by the ratio of
+     * the two CPIs until the next &dpi press, which sets both again.
+     */
+    scroll_scaler: scroll_scaler {
+        compatible = "zmk,input-processor-scale-step";
+        #input-processor-cells = <0>;
+        type = <INPUT_EV_REL>;
+        codes = <INPUT_REL_WHEEL INPUT_REL_HWHEEL>;
+        track-remainders;
+        scales = <1 4>, <1 3>, <1 2>, <3 4>, <1 1>, <3 2>, <2 1>;
+        initial-step = <2>;
+        cpi-behavior = <&dpi>;
+        cpi-reference = <400>;
+    };
+
+    /*
      * Pointer processing lives here rather than on the half, because layer
      * state is the central's and ZMK only builds the input listener for the
      * central. The right half just forwards raw motion.
@@ -63,12 +99,9 @@
         scroller {
             /* SYMBOLS and SCROLL */
             layers = <1 4>;
-            /* Counts per wheel step. Smooth scrolling makes a step worth
-               far less than a full tick, so this sits well below the 24 that
-               suited plain ticks. Tuned on hardware: 8 was still too slow. */
             input-processors = <&zip_xy_to_scroll_mapper>,
                 <&zip_scroll_transform INPUT_TRANSFORM_X_INVERT>,
-                <&zip_scroll_scaler 1 2>;
+                <&scroll_scaler>;
         };
 
         sniper {
@@ -77,4 +110,10 @@
             input-processors = <&zip_xy_scaler 1 2>;
         };
     };
+};
+
+/* The listener runs here, so this is the only target that gives the scroll
+   speed behavior a processor to step. */
+&scrl {
+    processor = <&scroll_scaler>;
 };

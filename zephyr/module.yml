@@ -1,0 +1,13 @@
+# Makes this config repository a Zephyr module as well, so the firmware can
+# carry code of its own without a separate repository. ZMK's build workflow
+# looks for this file and, when it is there, loads the repository through
+# ZMK_EXTRA_MODULES.
+#
+# The code sits in zmk-scale-step/ rather than at the top level, to keep it
+# apart from the keyboard configuration.
+name: charybdis-scale-step
+build:
+  cmake: zmk-scale-step
+  kconfig: zmk-scale-step/Kconfig
+  settings:
+    dts_root: zmk-scale-step

@@ -1,0 +1,47 @@
+# Copyright (c) 2026 HyeongGeun Park
+# SPDX-License-Identifier: MIT
+
+description: >
+  Input processor that scales values like zmk,input-processor-scaler, except
+  that the ratio is not a parameter of the listener entry. It is one of a
+  fixed list, and a zmk,behavior-scale-step key moves along that list while
+  the keyboard runs.
+
+compatible: "zmk,input-processor-scale-step"
+
+include: ip_zero_param.yaml
+
+properties:
+  type:
+    type: int
+    required: true
+  codes:
+    type: array
+    required: true
+  scales:
+    type: array
+    required: true
+    description: >
+      The ratios to step through, slowest first, as multiplier and divisor
+      pairs: <1 4>, <1 2>, <1 1> is a quarter, a half and unscaled. Every
+      number has to be between 1 and 32767.
+  initial-step:
+    type: int
+    default: 0
+    description: >
+      Index into scales of the ratio in effect after boot. The choice is not
+      stored, so every boot starts here.
+  cpi-behavior:
+    type: phandle
+    description: >
+      A zmk,behavior-sensor-attr-cycle whose values are the CPI of the sensor
+      feeding this processor. With it the ratios stop depending on the CPI:
+      the value is scaled by cpi-reference over the selected CPI as well, so
+      the output for a given movement stays what it is at cpi-reference.
+      Needs the zmk-behavior-sensor-attr-cycle module at a revision that has
+      behavior_sensor_attr_cycle.h.
+  cpi-reference:
+    type: int
+    description: >
+      The CPI at which scales apply exactly as written. Required with
+      cpi-behavior, between 1 and 32767.

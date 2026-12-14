@@ -24,10 +24,12 @@ manifest:
     # Runtime CPI cycling. Forked from badjeff, itself from george-norton, to
     # work on a split where the sensor is on one half and the keys that change
     # it are on the other: locality is GLOBAL and the sensor phandle optional,
-    # so the behavior can be declared once for the whole keyboard.
+    # so the behavior can be declared once for the whole keyboard. The central
+    # picks the value and sends that rather than the step, and the scroll
+    # scaler in zmk-scale-step/ reads it back (docs/dongle.md 3 and 3.1).
     - name: zmk-behavior-sensor-attr-cycle
       remote: HyeongGeunPark
-      revision: c786d81c0fb138b4fc9a795aac031f22639fa323
+      revision: 4044f333408281366edb12032251cc1a2186ef55
 
   self:
     path: config

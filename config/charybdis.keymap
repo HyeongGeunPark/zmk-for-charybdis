@@ -82,10 +82,12 @@
                key leaves it again from inside that layer.
                Snipe and drag scroll are layer based. CPI stepping is back on
                the keys it used to sit on, now cycling the sensor's own CPI
-               through the values in charybdis_layout.dtsi. */
+               through the values in charybdis_layout.dtsi. Scroll speed
+               steps sit on the two keys right above the CPI ones; its
+               ratios are in charybdis_dongle.overlay. */
             bindings = <
 &none   &none               &none                &none                  &none                  &none      &none           &none     &none     &none     &none        &none
-&none   &none               &none                &none                  &none                  &none      &none           &kp KP_N7 &kp KP_N8 &kp KP_N9 &none        &none
+&none   &none               &none                &scrl (-1)             &scrl 1                &none      &none           &kp KP_N7 &kp KP_N8 &kp KP_N9 &none        &none
 &trans  &mo SNIPE           &mo SCROLL           &dpi (-1)              &dpi 1                 &tog RMOUSE &kp KP_DIVIDE   &kp KP_N4 &kp KP_N5 &kp KP_N6 &kp KP_MINUS &kp KP_PLUS
 &trans  &mkp MB4            &mkp MB5             &mkp MB1               &mkp MB2               &mkp MB3   &kp KP_MULTIPLY &kp KP_N1 &kp KP_N2 &kp KP_N3 &kp KP_DOT   &trans
                                                  &trans                 &kp RALT               &none      &trans          &kp KP_N0
@@ -158,8 +160,8 @@
         rmouse_layer {
             display-name = "RMouse";
             bindings = <
-&none   &none   &none   &none   &none   &none          &none         &dpi (-1)  &dpi 1    &none      &none         &none
-&none   &none   &none   &none   &none   &none          &kp PAGE_UP   &kp HOME   &kp UP    &kp END    &kp C_VOL_UP  &none
+&none   &none   &none   &none   &none   &none          &none         &dpi (-1)  &dpi 1    &scrl (-1) &scrl 1       &none
+&none   &none   &none   &none   &none   &none          &kp PAGE_UP  &kp HOME   &kp UP    &kp END    &kp C_VOL_UP  &none
 &none   &none   &none   &none   &none   &tog RMOUSE    &kp PAGE_DOWN &kp LEFT   &kp DOWN  &kp RIGHT  &kp C_VOL_DN  &tog RMOUSE
 &none   &none   &none   &none   &none   &none          &mkp MB3      &mkp MB1   &mkp MB2  &mkp MB4   &mkp MB5      &mo SCROLL
                         &none   &none   &none          &kp LALT      &kp ENTER
