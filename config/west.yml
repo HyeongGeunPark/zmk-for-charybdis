@@ -27,7 +27,6 @@ manifest:
     # so the behavior can be declared once for the whole keyboard. The central
     # picks the value and sends that rather than the step, and the scroll
     # scaler in zmk-scale-step/ reads it back (docs/dongle.md 3 and 3.1).
-    # This revision is on the fork's feat/absolute-step branch, not on main.
     - name: zmk-behavior-sensor-attr-cycle
       remote: HyeongGeunPark
       revision: 4044f333408281366edb12032251cc1a2186ef55

@@ -216,7 +216,8 @@ Upstream 그대로는 이 구성에서 동작하지 않는다.
   index는 갱신해 서로 어긋나지 않는다.
 - `param1`이 unsigned라 `-1`이 0xFFFFFFFF로 도착해 역방향이 동작하지 않았다.
   Signed로 계산한다.
-- 값은 central(동글)이 정한다(2026-12-14 작성, hardware 확인 전). 동글이
+- 값은 central(동글)이 정한다(2026-12-14 hardware 확인: CPI 키가 양방향으로
+  동작한다. 어긋난 뒤 다시 맞는 것은 hardware에서 해 보지 않았다). 동글이
   keymap의 step을 "고를 index"로 바꾼 뒤 자신과 두 half에 보낸다. Step을 그대로
   보내던 때는 part마다 자기 index에 더했으므로, 혼자 재시작했거나 키 입력
   하나를 놓친 part는 계속 어긋난 채로 남았다. 이제는 다음 CPI 키 입력에서
@@ -229,7 +230,7 @@ Upstream 그대로는 이 구성에서 동작하지 않는다.
 cycle이 시작한다. 저장하지 않으므로 부팅할 때마다 400에서 시작한다. Snipe는
 선택된 CPI에 비례해 따라간다. Scroll은 따라가지 않도록 상쇄한다(§3.1).
 
-### 3.1 Runtime scroll 배율 (2026-12-14 작성, hardware 확인 전)
+### 3.1 Runtime scroll 배율 (2026-12-14 hardware 확인)
 
 `&scrl (-1)` / `&scrl 1`은 scroll 배율을 한 단계 느리게/빠르게 한다. POINTER
 layer에서는 CPI 키 바로 위(`E R`), RMOUSE layer에서는 CPI 키 옆(`9 0`)이다.
@@ -273,10 +274,21 @@ ZMK의 `zip_scroll_scaler`는 배율을 listener entry의 parameter로 받으므
   build를 실패시킨다. Processor가 CPI behavior를 가리키고 그 behavior가 이
   priority에 있다.
 
-PC에서 한 시험(2026-12-14): Processor와 CPI behavior의 소스를 가짜 header로
-host에서 compile해, 같은 움직임이 네 CPI에서 같은 scroll 출력을 내는 것과,
-한쪽만 재시작한 뒤 다음 CPI 키 입력에서 다시 맞는 것을 확인했다. Devicetree
-macro, Kconfig, module loading은 이 시험에 들어 있지 않다.
+확인한 것(2026-12-14):
+
+- Hardware: 두 layer의 키로 scroll 속도가 단계별로 바뀌고, CPI를 바꿔도 scroll
+  속도가 그대로다. 세 board에 모두 올린 상태에서 사용하며 본 것이고 측정은
+  아니다.
+- PC: Processor와 CPI behavior의 소스를 가짜 header로 host에서 compile해, 같은
+  움직임이 네 CPI에서 같은 scroll 출력을 내는 것과, 한쪽만 재시작한 뒤 다음
+  CPI 키 입력에서 다시 맞는 것을 확인했다. 뒤의 것은 hardware에서 해 보지
+  않았다.
+
+정하지 않은 것: 배율의 범위와 기준 CPI. 이전 firmware에서 800 CPI로 쓰던 scroll
+속도는 지금의 1/1 단계다(이전에는 count에 1/2만 곱했고 800 CPI의 count는 400의
+두 배다). 따라서 부팅 직후의 1/2은 그 절반이고, 범위는 그 속도의 1/4배에서
+2배다. 기준을 800으로 옮기면 1/2이 이전 속도와 같아진다. 써 보고 정하기로
+했다.
 
 별도 저장소로 빼지 않은 이유: `zephyr/module.yml`이 있으면 ZMK의 build
 workflow가 config 저장소 자체를 module로 올린다(`ZMK_EXTRA_MODULES`). 저장소
