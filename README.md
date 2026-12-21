@@ -44,8 +44,9 @@ sets apart, so two of them can sit side by side.
   F-keys, Page Up/Down and volume. The Danger layer (Bluetooth profiles, output
   selection, bootloader) is reached from its top right key.
 - **Pointer** has the mouse buttons, the CPI step keys, Snipe and Scroll
-  (held, see below) and a numpad on the right half. `E R`, right above the
-  CPI keys, make scrolling one step slower or faster.
+  (held, see below) and a numpad on the right half, with Num Lock above its
+  `7`. `E R`, right above the CPI keys, make scrolling one step slower or
+  faster.
 - **Extra** has Home, End, the arrow keys, Menu and Hanja; the modifiers stay
   active on it.
 - **RMouse** is a toggled mouse mode for the right hand alone. `G` on the

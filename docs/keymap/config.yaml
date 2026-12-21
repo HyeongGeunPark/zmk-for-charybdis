@@ -84,6 +84,7 @@ parse_config:
     KP_MINUS: "-"
     KP_PLUS: "+"
     KP_DOT: "."
+    KP_NUM: Num Lock
     KP_ENTER: Enter
 draw_config:
   key_w: 60
